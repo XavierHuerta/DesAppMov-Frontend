@@ -1,0 +1,142 @@
+<div class="wrapper">
+    <!-- Va a englobar todo el formulario con la cabezera -->
+    <div class="section-registro">
+        <div class="body-registro">
+            <div class="row mt-3 mb-3">
+                <div class="form-group col-12">
+                    <label class="title-user" for="tipo_usuario"> Ingresa los datos de la Materia</label>
+                </div>
+            </div>
+
+            <!-- NRC -->
+            <mat-form-field class="mat-input" appearance="outline">
+                <mat-label>NRC</mat-label>
+                <input matInput [(ngModel)]="materia.nrc" name="nrc" placeholder="Escribe el NRC" type="text"
+                    (keypress)="soloNumeros($event)" maxlength="5">
+                <mat-hint align="end">{{materia.nrc?.length || 0}}/5</mat-hint>
+            </mat-form-field>
+            @if (errors.nrc) {
+            <div class="invalid-feedback">{{ errors.nrc }}</div>
+            }
+
+            <!-- Nombre de la materia-->
+            <mat-form-field class="mat-input" appearance="outline">
+                <mat-label>Nombre de la Materia</mat-label>
+                <input matInput [(ngModel)]="materia.nombre" name="nombre" placeholder="Escribe nombre de la Materia"
+                    type="text" (keypress)="soloLetrasYEspacios($event)">
+            </mat-form-field>
+            @if (errors.nombre) {
+            <div class="invalid-feedback">{{ errors.nombre }}</div>
+            }
+
+            <!-- Seccion -->
+            <mat-form-field class="mat-input" appearance="outline">
+                <mat-label>Sección</mat-label>
+                <input matInput [(ngModel)]="materia.seccion" name="seccion" placeholder="Escribe la sección"
+                    (keypress)="soloNumeros($event)" maxlength="3">
+                <mat-hint align="end">{{materia.seccion?.length || 0}}/3</mat-hint>
+            </mat-form-field>
+            @if (errors.seccion) {
+            <div class="invalid-feedback">{{ errors.seccion }}</div>
+            }
+
+            <!-- Dias -->
+            <div class="form-group col-12">
+                <label class="title-materias">Selecciona los dias</label>
+            </div>
+            @if (materia && materia.dias) {
+            <div class="selec-materias">
+                <mat-checkbox [(ngModel)]="materia.dias.lunes">Lunes</mat-checkbox>
+                <mat-checkbox [(ngModel)]="materia.dias.martes">Martes</mat-checkbox>
+                <mat-checkbox [(ngModel)]="materia.dias.miercoles">Miercoles</mat-checkbox>
+                <mat-checkbox [(ngModel)]="materia.dias.jueves">Jueves</mat-checkbox>
+                <mat-checkbox [(ngModel)]="materia.dias.viernes">Viernes</mat-checkbox>
+            </div>
+            @if (errors.dias) {
+            <div class="invalid-feedback" style="display: block; margin-left: 5%;">{{ errors.dias }}</div>
+            }
+            }
+
+            <!-- Hora inicio -->
+            <mat-form-field class="mat-input" appearance="outline">
+                <mat-label>Hora inicio</mat-label>
+                <input matInput [ngxTimepicker]="picker1" [(ngModel)]="materia.hora_inicio"
+                    placeholder="Escribe hora inicio">
+                <ngx-material-timepicker-toggle matSuffix [for]="picker1"></ngx-material-timepicker-toggle>
+                <ngx-material-timepicker #picker1></ngx-material-timepicker>
+            </mat-form-field>
+            @if (errors.hora_inicio) {
+            <div class="invalid-feedback">{{ errors.hora_inicio }}</div>
+            }
+
+            <!-- Hora fin -->
+            <mat-form-field class="mat-input" appearance="outline">
+                <mat-label>Hora fin</mat-label>
+                <input matInput [ngxTimepicker]="picker2" [(ngModel)]="materia.hora_fin" placeholder="Escribe hora fin">
+                <ngx-material-timepicker-toggle matSuffix [for]="picker2"></ngx-material-timepicker-toggle>
+                <ngx-material-timepicker #picker2></ngx-material-timepicker>
+            </mat-form-field>
+            @if (errors.hora_fin) {
+            <div class="invalid-feedback">{{ errors.hora_fin }}</div>
+            }
+
+            <!-- Salon -->
+            <mat-form-field class="mat-input" appearance="outline">
+                <mat-label>Salon</mat-label>
+                <input matInput [(ngModel)]="materia.salon" placeholder="Escribe salon">
+            </mat-form-field>
+            @if (errors.salon) {
+            <div class="invalid-feedback">{{ errors.salon }}</div>
+            }
+
+            <!-- Programa Educativo -->
+            @if (!editar) {
+            <mat-form-field class="mat-input" appearance="outline">
+                <mat-label>Programa Educativo</mat-label>
+                <mat-select [(ngModel)]="materia.programa_educativo">
+                    <mat-option *ngFor="let programa of programas" [value]="programa">
+                        {{ programa }}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+            }
+            @if (errors.programa_educativo) {
+            <div class="invalid-feedback">{{ errors.programa_educativo }}</div>
+            }
+
+            <!-- Profesor -->
+            @if (!editar) {
+            <mat-form-field class="mat-input" appearance="outline">
+                <mat-label>Profesor</mat-label>
+                <mat-select [(ngModel)]="materia.profesor">
+                    <mat-option *ngFor="let maestro of maestros" [value]="maestro.id">
+                        {{ maestro.user.first_name }} {{ maestro.user.last_name }}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+            }
+            @if (errors.profesor) {
+            <div class="invalid-feedback">{{ errors.profesor }}</div>
+            }
+
+            <!-- Creditos -->
+            <mat-form-field class="mat-input" appearance="outline">
+                <mat-label>Creditos</mat-label>
+                <input matInput [(ngModel)]="materia.creditos" placeholder="Creditos" mask="00">
+            </mat-form-field>
+            @if (errors.creditos) {
+            <div class="invalid-feedback">{{ errors.creditos }}</div>
+            }
+
+            <div class="section-buttons">
+                <button class="btn btn-danger" (click)="regresar()">Cancelar</button>
+                @if (!editar) {
+                <button class="btn btn-primary" type="submit" (click)="registrar()">Registrar</button>
+                }
+                @if (editar) {
+                <button class="btn btn-primary" type="submit" (click)="actualizar()">Actualizar</button>
+                }
+            </div>
+        </div>
+    </div>
+</div>

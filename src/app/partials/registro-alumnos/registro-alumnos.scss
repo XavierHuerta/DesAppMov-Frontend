@@ -1,0 +1,162 @@
+.wrapper{
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
+}
+
+.section-registro{
+  width: 90%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.body-registro{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding-top: 2.5rem;
+  gap: 2.2rem;
+  background: #fff;
+}
+
+.title-user{
+  font-size: 28px;
+  text-align: left;
+  font-family: "nexa-bold";
+  letter-spacing: 2px;
+  color: #231F20;
+  text-transform: capitalize;
+  opacity: 1;
+}
+
+
+mat-form-field{
+  width: 90%!important;
+  margin-left: 5%;
+  height: 48%!important;
+  text-align: left!important;
+}
+
+
+// Para la sección de botones
+.section-buttons{
+  width: 90%;
+  margin-left: 5%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 3rem;
+}
+
+.btn-primary{
+  width: 208px;
+  height: 48px;
+  background-color: #0092BB!important;
+  border-color: #0092BB!important;
+  border-radius: 8px!important;
+  opacity: 1;
+  //Fuente
+  text-align: center;
+  font-family: "nexa-bold";
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 0px;
+  color: #fff;
+  opacity: 1;
+}
+
+
+.btn-primary:hover{
+  background-color: #017895!important;
+  border-color: #017895!important;
+}
+
+
+
+
+.btn-danger{
+  width: 208px;
+  height: 48px;
+  border-radius: 8px!important;
+  opacity: 1;
+  //Fuente
+  text-align: center;
+  font-family: 'Nexa-Bold';
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 0px;
+  color: #fff;
+  opacity: 1;
+}
+
+.mat-hint-margin{
+  margin-bottom: 1rem;
+}
+
+/* Ajustes para el formulario en dispositivos moviles*/
+
+
+@media(max-width: 700px){
+  .title-user{
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .title-materias{
+    font-size: 1.2rem;
+    text-align: left;
+    margin-bottom: 1rem;
+  }
+
+  .selec-materias{
+    width: 100%;
+    gap: 0.5rem;
+    padding-left: 1.5rem;
+  }
+
+  mat-form-field{
+    width: 100%!important;
+    margin-left: 0%;
+  }
+
+  /*Ajuste para los botones*/
+  .btn-primary, .btn-danger{
+    width: 100%;
+    font-size: 14px;
+    height: 48;
+  }
+
+  .section-buttons{
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+}
+
+
+/* Ajustes adicionales para la vista de móvil (<= 700px)*/
+
+@media(max-width: 700px){
+  .mat-form-field{
+    width: 100%!important;
+    margin-left: 0;
+  }
+}
+
+
+.invalid-feedback, .feedback-error{
+  margin-left: 2.5rem;
+}

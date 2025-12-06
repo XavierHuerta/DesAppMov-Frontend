@@ -1,0 +1,161 @@
+<div class="wrapper">
+  <!-- Va a englobar todo el formulario con la cabezera -->
+  <div class="section-registro">
+    <div class="body-registro">
+      <div class="row mt-3 mb-3">
+        <div class="form-group col-12">
+          <label class="title-user" for="tipo_usuario"> Ingresa los datos del maestro</label>
+        </div>
+      </div>
+
+      <!-- ID de trabajador -->
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>ID de trabajador</mat-label>
+        <input matInput [(ngModel)]="maestro.id_trabajador" name="id_trabajador"
+          placeholder="Escribe el ID de trabajador" type="text">
+      </mat-form-field>
+      @if (errors.id_trabajador) {
+      <div class="invalid-feedback">{{ errors.id_trabajador }}</div>
+      }
+
+      <!-- Nombre -->
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>Nombre</mat-label>
+        <input matInput [(ngModel)]="maestro.first_name" name="nombre" placeholder="Escribe nombre" type="text">
+      </mat-form-field>
+      @if (errors.first_name) {
+      <div class="invalid-feedback">{{ errors.first_name }}</div>
+      }
+
+      <!-- Apellidos -->
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>Apellido</mat-label>
+        <input matInput [(ngModel)]="maestro.last_name" name="apellidos" placeholder="Escribe apellidos"
+          (keypress)="soloLetras($event)">
+      </mat-form-field>
+      @if (errors.last_name) {
+      <div class="invalid-feedback">{{ errors.last_name }}</div>
+      }
+
+      <!-- Email -->
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>correo electrónico</mat-label>
+        <input matInput [(ngModel)]="maestro.email" placeholder="Escribe correo electrónico" [disabled]="editar">
+      </mat-form-field>
+      @if (errors.email) {
+      <div class="invalid-feedback">{{ errors.email }}</div>
+      }
+
+      <!-- Contraseña -->
+      @if (!editar) {
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>Contraseña</mat-label>
+        <input matInput [(ngModel)]="maestro.password" type="{{inputType_1}}" placeholder="Escribe tu contraseña"
+          [disabled]="editar">
+        <mat-icon matSuffix class="eye-icon" (click)="showpassword()">{{hide_1 ? "visibility_off" :
+          "visibility"}}</mat-icon>
+      </mat-form-field>
+      }
+      @if (errors.password) {
+      <div class="invalid-feedback">{{ errors.password }}</div>
+      }
+
+      <!-- confirma Contraseña -->
+      @if (!editar) {
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>Confirmar contraseña</mat-label>
+        <input matInput [(ngModel)]="maestro.confirmar_password" type="{{inputType_2}}"
+          placeholder="confirma la contraseña">
+        <mat-icon matSuffix class="eye-icon" (click)="showPwdConfirmar()">{{hide_2 ? "visibility_off" :
+          "visibility"}}</mat-icon>
+      </mat-form-field>
+      }
+      @if (errors.confirmar_password) {
+      <div class="invalid-feedback">{{ errors.confirmar_password }}</div>
+      }
+
+      <!-- Telefono -->
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>Teléfono</mat-label>
+        <input matInput [(ngModel)]="maestro.telefono" mask='(000) 0000-0000' placeholder="Escribe teléfono">
+      </mat-form-field>
+      @if (errors.telefono) {
+      <div class="invalid-feedback">{{ errors.telefono }}</div>
+      }
+
+      <!-- RFC -->
+      <mat-form-field class="mat-input mat-hint-margin" appearance="outline">
+        <mat-label>RFC</mat-label>
+        <input matInput minlength="13" maxlength="13" [(ngModel)]="maestro.rfc" placeholder="Escribe RFC"
+          style="text-transform: uppercase;">
+        <mat-hint align="end">{{maestro.rfc?.length || 0}}/13</mat-hint>
+      </mat-form-field>
+      @if (errors.rfc) {
+      <div class="invalid-feedback">{{ errors.rfc }}</div>
+      }
+
+      <!-- Edad -->
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>Edad</mat-label>
+        <input matInput [(ngModel)]="maestro.edad" mask="00" placeholder="Escribe la edad">
+      </mat-form-field>
+      @if (errors.edad) {
+      <div class="invalid-feedback">{{ errors.edad }}</div>
+      }
+
+
+
+      <!-- Cubiculo -->
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>Cubículo</mat-label>
+        <input matInput [(ngModel)]="maestro.cubiculo" placeholder="Escribe el cubículo">
+      </mat-form-field>
+      @if (errors.cubiculo) {
+      <div class="invalid-feedback">{{ errors.cubiculo }}</div>
+      }
+
+      <!-- Área de investigación -->
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>Área de investigación</mat-label>
+        <mat-select [(ngModel)]="maestro.area_investigacion">
+          <mat-option value="Inteligencia Artificial">Inteligencia Artificial</mat-option>
+          <mat-option value="Redes y Telecomunicaciones">Redes y Telecomunicaciones</mat-option>
+          <mat-option value="Sistemas de Información">Sistemas de Información</mat-option>
+          <mat-option value="Ingeniería de Software">Ingeniería de Software</mat-option>
+        </mat-select>
+      </mat-form-field>
+      @if (errors.area_investigacion) {
+      <div class="invalid-feedback">{{ errors.area_investigacion }}</div>
+      }
+
+      <!-- Materias a impartir -->
+      <div class="form-group col-12">
+        <label class="title-materias">Selecciona las materias a impartir</label>
+      </div>
+      @if (maestro && maestro.materias) {
+      <div class="selec-materias">
+        <mat-checkbox [(ngModel)]="maestro.materias.aplicaciones_web">Aplicaciones Web</mat-checkbox>
+        <mat-checkbox [(ngModel)]="maestro.materias.programacion_1">Programación 1</mat-checkbox>
+        <mat-checkbox [(ngModel)]="maestro.materias.bases_de_datos">Bases de datos</mat-checkbox>
+        <mat-checkbox [(ngModel)]="maestro.materias.tecnologias_web">Tecnologías Web</mat-checkbox>
+        <mat-checkbox [(ngModel)]="maestro.materias.mineria_de_datos">Minería de datos</mat-checkbox>
+        <mat-checkbox [(ngModel)]="maestro.materias.desarrollo_movil">Desarrollo móvil</mat-checkbox>
+        <mat-checkbox [(ngModel)]="maestro.materias.estructuras_de_datos">Estructuras de datos</mat-checkbox>
+        <mat-checkbox [(ngModel)]="maestro.materias.administracion_de_redes">Administración de redes</mat-checkbox>
+        <mat-checkbox [(ngModel)]="maestro.materias.ingenieria_de_software">Ingeniería de Software</mat-checkbox>
+        <mat-checkbox [(ngModel)]="maestro.materias.administracion_de_so">Administración de S.O.</mat-checkbox>
+      </div>
+      }
+
+      <div class="section-buttons">
+        <button class="btn btn-danger" (click)="regresar()">Cancelar</button>
+        @if (!editar) {
+        <button class="btn btn-primary" type="submit" (click)="registrar()">Registrar</button>
+        }
+        @if (editar) {
+        <button class="btn btn-primary" type="submit" (click)="actualizar()">Actualizar</button>
+        }
+      </div>
+    </div>
+  </div>
+</div>
